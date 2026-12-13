@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hold'em Coach</title>
+<meta name="description" content="No-Limit Texas Hold'em against bots, with a coach that points out mistakes in your play.">
+<meta name="theme-color" content="#0d1512">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hold'em Coach">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand"><span class="logo">&#9824;</span> Hold'em Coach</div>
+    <div class="topbtns">
+      <button id="btnStats" class="ghost">Stats</button>
+      <button id="btnHelp" class="ghost">Learn</button>
+      <button id="btnSettings" class="ghost icon" aria-label="Settings">&#9881;</button>
+    </div>
+  </header>
+
+  <main id="tableWrap">
+    <div id="felt"></div>
+    <div id="center">
+      <div id="potLine"><span id="pot">Pot 0</span></div>
+      <div id="board"></div>
+      <div id="resultLine"></div>
+    </div>
+    <div id="seats"></div>
+    <div id="bets"></div>
+  </main>
+
+  <section id="coach" class="hidden">
+    <div id="coachNumbers"></div>
+    <div id="coachBody"></div>
+  </section>
+
+  <footer id="actions">
+    <div id="mainActions" class="row">
+      <button id="btnFold" class="act fold">Fold</button>
+      <button id="btnCall" class="act call">Check</button>
+      <button id="btnRaise" class="act raise">Raise</button>
+    </div>
+    <div id="sizeActions" class="hidden">
+      <div id="presets" class="row presets"></div>
+      <div class="row sliderRow">
+        <button id="btnLess" class="ghost small" aria-label="Smaller">&minus;</button>
+        <input id="slider" type="range" min="0" max="100" step="1" value="0">
+        <button id="btnMore" class="ghost small" aria-label="Bigger">+</button>
+      </div>
+      <div class="row">
+        <button id="btnBack" class="act back">Back</button>
+        <button id="btnConfirm" class="act raise wide">Raise to 0</button>
+      </div>
+    </div>
+    <div id="betweenActions" class="row hidden">
+      <button id="btnReview" class="act back">Review hand</button>
+      <button id="btnNext" class="act raise wide">Deal next hand</button>
+    </div>
+    <div id="waitActions" class="row hidden">
+      <div id="waitText">Waiting for other players&hellip;</div>
+    </div>
+  </footer>
+</div>
+
+<div id="sheet" class="hidden" role="dialog" aria-modal="true">
+  <div class="sheetInner">
+    <div class="sheetHead">
+      <h2 id="sheetTitle"></h2>
+      <button id="sheetClose" class="ghost icon" aria-label="Close">&times;</button>
+    </div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
