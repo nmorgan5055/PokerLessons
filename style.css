@@ -218,3 +218,33 @@ table.ranks td.cards { display: flex; gap: 2px; }
   .card.lg .r { font-size: 21px; } .card.lg .s { font-size: 23px; }
   .act { height: 46px; }
 }
+
+/* ---------- lessons and drills ---------- */
+.wideBtn.ghostBtn { background: var(--panel2); color: var(--text); border: 1px solid var(--line); }
+.small { font-size: 13px; color: var(--muted); }
+.lprog { height: 8px; border-radius: 4px; background: var(--panel2); overflow: hidden; margin: 10px 0 2px; }
+.lprog div { height: 100%; background: var(--good); }
+.lesson { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 6px 0; font-size: 15px; font-weight: 600; }
+.lesson .lnum { width: 26px; height: 26px; border-radius: 13px; background: var(--felt2); display: flex; align-items: center; justify-content: center; font-size: 13px; flex: 0 0 26px; }
+.lesson .lname { flex: 1; }
+.lesson .lok { color: var(--good); font-size: 13px; }
+.lesson .lbest { color: var(--close); font-size: 13px; font-weight: 500; }
+#sheetBody ul, #sheetBody ol { margin: 6px 0; padding-left: 20px; }
+#sheetBody li { margin: 4px 0; }
+.qhead { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin: 4px 0 8px; }
+.qcards { display: flex; gap: 4px; margin: 6px 0; }
+.qrow { display: flex; align-items: center; gap: 10px; }
+.qrow .qlbl { width: 44px; font-weight: 700; color: var(--muted); font-size: 13px; }
+.card.lg { width: 56px; height: 80px; border-radius: 8px; }
+.card.lg .r { font-size: 28px; left: 6px; top: 2px; }
+.card.lg .s { font-size: 30px; right: 5px; bottom: 2px; }
+.qopts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 8px; }
+.qopt { padding: 13px 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); font-size: 16px; font-weight: 700; }
+.qopt.right { background: #1f5a37; border-color: var(--good); }
+.qopt.wrong { background: #5b2b2b; border-color: var(--bad); }
+.qopt.off { opacity: 0.45; }
+.qwhy { background: var(--panel2); border-radius: 10px; padding: 9px 11px; border-left: 4px solid var(--good); font-size: 14px; }
+.qwhy.bad { border-left-color: var(--bad); }
+.score { font-size: 44px; font-weight: 800; text-align: center; margin: 14px 0 4px; }
+.score.ok { color: var(--good); } .score.bad { color: var(--close); }
+.practice { margin-top: 6px; background: var(--felt2); color: var(--text); border: 0; border-radius: 8px; padding: 7px 10px; font-size: 13px; font-weight: 700; }

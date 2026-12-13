@@ -1,7 +1,7 @@
 {
-  "name": "Hold'em Coach",
-  "short_name": "Hold'em",
-  "description": "No-Limit Texas Hold'em against bots, with a coach that points out mistakes in your play.",
+  "name": "Poker Lessons",
+  "short_name": "Poker",
+  "description": "Learn No-Limit Texas Hold'em with lessons, drills and a coached practice table.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

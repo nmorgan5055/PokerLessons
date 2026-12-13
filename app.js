@@ -522,18 +522,24 @@
     if (!leaks.length) html += '<p class="muted">No leaks yet. Play some hands and the coach will track the mistakes you repeat.</p>';
     leaks.slice(0, 6).forEach((l) => {
       const info = PK.LEAKS[l.k] || { name: l.k, tip: '' };
-      html += '<div class="leak"><div class="ln"><span>' + esc(info.name) + '</span><span>' + l.n + ' mistake' + (l.n === 1 ? '' : 's') + (l.close ? ', ' + l.close + ' close' : '') + '</span></div><div class="lt">' + esc(info.tip) + (l.cost ? ' Estimated cost so far: ' + l.cost + ' chips.' : '') + '</div></div>';
+      html += '<div class="leak"><div class="ln"><span>' + esc(info.name) + '</span><span>' + l.n + ' mistake' + (l.n === 1 ? '' : 's') + (l.close ? ', ' + l.close + ' close' : '') + '</span></div><div class="lt">' + esc(info.tip) + (l.cost ? ' Estimated cost so far: ' + l.cost + ' chips.' : '') + '</div>' + practiceBtn(l.k) + '</div>';
     });
     if (S.mistakes.length) {
       html += '<h3>Recent mistakes</h3>' + S.mistakes.slice(0, 12).map((m) => decHTML(Object.assign({ grade: 'mistake' }, m))).join('');
     }
     html += '<button class="wideBtn danger" id="btnResetStats">Reset stats</button>';
     openSheet('Your stats', html, (el) => {
+      el.querySelectorAll('.practice').forEach((b) => { b.onclick = () => window.Lessons.openLesson(+b.dataset.i); });
       el.querySelector('#btnResetStats').onclick = () => {
         if (!confirm('Reset all stats and mistakes?')) return;
         S.stats = newStats(); S.mistakes = []; save(); showStats();
       };
     });
+  }
+
+  function practiceBtn(k) {
+    const m = window.Lessons && window.Lessons.lessonForLeak(k);
+    return m ? '<button class="practice" data-i="' + m.i + '">Practice: ' + esc(m.title) + '</button>' : '';
   }
 
   function styleRead(v, p) {
@@ -608,7 +614,8 @@
       '<p>Quick estimate: on the flop, outs × 4 is your chance to hit by the river. On the turn, outs × 2 is your chance on the river. A flush draw on the turn is about 9 × 2 = 18%.</p>';
     html += '<h3>Bet sizing</h3><p>Before the flop, open to about 2.5 big blinds (add 1 big blind per limper). Re-raise to about 3 times the raise in position, 4 times out of position. After the flop, most bets should be half to three quarters of the pot.</p>';
     html += '<h3>What the coach grades</h3><p><b>Good</b> means a standard play. <b>Close</b> means a reasonable play with a better option. <b>Mistake</b> means a play that loses chips over time. Win chances are estimates against the hands an opponent would usually play the way they did, not a peek at their cards.</p>';
-    openSheet('Learn', html);
+    html += '<button class="wideBtn ghostBtn" id="btnLessons">Back to lessons</button>';
+    openSheet('Rules and reference', html, (el) => { el.querySelector('#btnLessons').onclick = () => window.Lessons.openList(); });
   }
 
   function rangeGrid() {
@@ -666,7 +673,7 @@
   $('btnReview').onclick = showReview;
   $('btnStats').onclick = showStats;
   $('btnSettings').onclick = showSettings;
-  $('btnHelp').onclick = showHelp;
+  $('btnHelp').onclick = () => (window.Lessons ? window.Lessons.openList() : showHelp());
   $('sheetClose').onclick = closeSheet;
   $('sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') closeSheet(); });
 
@@ -689,5 +696,6 @@
   }
 
   window.__hc = { table, S, startHand, heroAct, fastForward }; // for testing
+  window.__ui = { S, save, cardHTML, openSheet, closeSheet, esc, rangeGrid, showHelp };
   render();
 })();

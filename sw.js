@@ -1,6 +1,6 @@
 // Offline support: serve the game from cache when there is no connection.
-const VERSION = 'holdemcoach-v1';
-const FILES = ['./', 'index.html', 'style.css', 'engine.js', 'app.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-32.png'];
+const VERSION = 'pokerlessons-v2';
+const FILES = ['./', 'index.html', 'style.css', 'engine.js', 'app.js', 'lessons.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-32.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
